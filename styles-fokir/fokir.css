@@ -1,0 +1,612 @@
+header {
+    height: 100vh;
+    display: flex;
+    background-image: url("fokir-images/slider.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+}
+
+nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: auto;
+    width: 90%;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100000000000;
+    width: 100%;
+    color: #fff;
+    padding: 5px 0;
+    background-color: var(--bgColor);
+}
+
+nav .logo {
+    width: 8%;
+}
+
+nav .logo img {
+    width: 100%;
+}
+
+nav .menu {
+    width: 52px;
+    height: 45px;
+    border: 2px solid var(--main-color);
+    border-radius: 12px;
+    background-color: transparent;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+nav .menu span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background-color: var(--main-color);
+}
+
+nav .menu span:nth-last-of-type(2) {
+    margin-block: 8px;
+}
+
+nav .menu-content ul {
+    list-style: none;
+    display: flex;
+    flex-direction: row;
+}
+
+nav .menu-content ul li {
+    position: relative;
+}
+
+nav .menu-content ul li:not(:last-child) {
+    margin-right: 13px;
+}
+
+nav .menu:focus+.menu-content {
+    height: 220px;
+    padding: 15px 0;
+    border-radius: 10px;
+}
+
+nav .menu-content ul li a {
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 1.5px;
+    font-weight: 500;
+    transition-duration: .5s;
+    font-size: 15px;
+}
+
+nav .menu-content ul li:before {
+    content: "";
+    display: block;
+    width: 0%;
+    height: 2px;
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    background-color: var(--main-color);
+    transition-duration: .5s;
+}
+
+nav .menu-content ul li:hover:before,
+nav .menu-content ul li.active:before {
+    width: 100%;
+    left: 0%;
+}
+
+nav .menu-content ul li:hover a,
+nav .menu-content ul li.active a {
+    color: var(--main-color);
+}
+
+nav .menu-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+header::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, .65);
+    position: absolute;
+}
+
+header .content {
+    text-align: center;
+    color: #fff;
+    position: relative;
+    display: inline-block;
+}
+
+header .content h4 {
+    font-size: 30px;
+    font-weight: 500;
+}
+
+header .content h1 {
+    margin: 14px 0;
+    font-size: 80px;
+    color: var(--main-color);
+    letter-spacing: 1.3px;
+    font-weight: 550;
+}
+
+header .content p {
+    font-size: 20px;
+    color: #fff;
+}
+
+header .anchor::before {
+    content: "";
+    display: block;
+    width: 30%;
+    height: 15%;
+    background-color: var(--main-color);
+    border-radius: 50%;
+    position: absolute;
+    top: -25%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-name: animate_1;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}
+
+header p::after {
+    content: "";
+    animation-name: animate_2;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-timing-function: linear;
+    color: #fff;
+}
+
+header .anchor {
+    width: 30px;
+    height: 60px;
+    border-radius: 20px;
+    left: 50%;
+    bottom: 8%;
+    transform: translateX(-50%);
+    position: absolute;
+    overflow: hidden;
+    border: 3px solid var(--main-color);
+}
+
+header .anchor::before {
+    height: 11px;
+    width: 11px;
+}
+
+#About .container {
+    display: flex;
+    justify-content: space-between;
+    margin: auto;
+}
+
+#About .container .part1 {
+    flex-basis: 50%;
+}
+
+#About .container .part1 .frame {
+    border: 2px solid var(--main-color);
+    width: 300px;
+    margin: auto;
+    border-radius: 10px;
+}
+
+#About .container .part1 .frame .image {
+    position: relative;
+    transform: translate(15px, 15px);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#About .container .part1 .frame .image img {
+    height: 100%;
+    display: block;
+}
+
+#About .container .part1 .frame .layout {
+    background-color: rgba(0, 0, 0, .5);
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 100%;
+    left: 0;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    transition-duration: 1s;
+    border-radius: 10px;
+}
+
+#About .container .part1 .frame .image:hover .layout {
+    top: 0%;
+}
+
+#About .container .part1 .frame .layout ul {
+    list-style: none;
+    display: flex;
+}
+
+#About .container .part1 .frame .layout ul li:not(:last-child) {
+    margin-right: 10px;
+}
+
+#About .container .part1 .frame .layout ul a {
+    background-color: #fff;
+    display: flex;
+    width: 32px;
+    height: 32px;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    border-radius: 50%;
+}
+
+#About .container .part1 li a i[class*="facebook"] {
+    color: blue;
+}
+
+#About .container .part1 li a i[class*="instagram"] {
+    color: rgb(255, 0, 93);
+}
+
+#About .container .part1 li a i[class*="twitter"] {
+    color: rgb(120, 194, 255);
+}
+
+#About .container .part1 li a i[class*="github"] {
+    color: rgb(0, 0, 0);
+}
+
+#About .container .part1 .frame .layout ul li {
+    transform: translateY(-10px);
+    opacity: 0;
+}
+
+#About .container .part1 .frame .image:hover .layout ul li:nth-of-type(2) {
+    transition-delay: 1.2s;
+}
+
+#About .container .part1 .frame .image:hover .layout ul li:nth-of-type(3) {
+    transition-delay: 1.4s;
+}
+
+#About .container .part1 .frame .image:hover .layout ul li:nth-of-type(4) {
+    transition-delay: 1.6s;
+}
+
+#About .container .part1 .frame .image:hover .layout ul li {
+    transform: translateY(0);
+    opacity: 1;
+    transition-duration: 1s;
+    transition-delay: 1s;
+}
+
+#About .container .part2 {
+    flex-basis: 50%;
+}
+
+#About .container .part2>* {
+    margin-bottom: 20px;
+}
+
+#About .container .part2 h4 {
+    font-size: 28px;
+    border-left: 5px solid var(--main-color);
+    border-radius: 8px;
+    padding-left: 10px;
+}
+
+#About .container .part2 p {
+    line-height: 30px;
+}
+
+#About .container .part2 hr {
+    border-style: dashed;
+    color: #fff;
+}
+
+#About .container .part2 .info {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+#About .container .part2 .info .col {
+    flex-basis: 50%;
+}
+
+#About .container .part2 .info .col:not(:last-child,
+ :nth-of-type(5)) {
+    margin-bottom: 16px;
+}
+
+#About .container .part2 .info .col .item {
+    display: flex;
+    align-items: center;
+}
+
+#About .container .part2 .info .col .item h5 {
+    margin-right: 5px;
+}
+
+#About .container .part2 button {
+    background-color: transparent;
+    border: 2px solid var(--main-color);
+    padding: 15px 20px;
+    border-radius: 10px;
+    color: var(--main-color);
+    font-size: 16px;
+    transition-duration: .5s;
+}
+
+#About .container .part2 button:nth-of-type(1) {
+    margin-right: 30px;
+}
+
+#About .container .part2 button:hover {
+    background-color: var(--main-color);
+    color: #fff;
+    cursor: pointer;
+}
+
+#Services .content {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+#Services .content .card {
+    width: 25%;
+    text-align: center;
+}
+
+#Services .content .card .item {
+    border-radius: 10px;
+    border: 1px solid var(--main-color);
+    margin-inline: 10px;
+    padding: 10px 22px;
+    transition-duration: .5s;
+    transform: translateY(0);
+}
+
+#Services .content .card .item:hover {
+    transform: translateY(-10px);
+    box-shadow: rgba(255, 48, 91, 0.4) 0px 5px, rgba(255, 48, 91, 0.3) 0px 10px, rgba(255, 48, 91, 0.2) 0px 15px, rgba(255, 48, 91, 0.1) 0px 20px, rgba(255, 48, 91, 0.05) 0px 25px;
+}
+
+#Services .content .card .item i {
+    font-size: 25px;
+    color: var(--main-color);
+}
+
+#Services .content .card .item h4 {
+    margin-block: 10px;
+}
+
+footer {
+    background-color: var(--bgColor);
+    text-align: center;
+    padding: 10px 0;
+}
+
+#Portfolio .content {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+#Portfolio .content .card {
+    width: calc(100% / 3);
+}
+
+#Portfolio .content .card .item {
+    position: relative;
+    margin-inline: 30px;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-block: 18px;
+}
+
+#Portfolio .content .card .item img {
+    height: 100%;
+    display: block;
+}
+
+#Portfolio .content .card .item::before {
+    content: "";
+    display: block;
+    width: 0%;
+    height: 0%;
+    background-color: rgba(255, 48, 91, 0.7);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition-duration: 1s;
+    border-radius: 15px;
+}
+
+#Portfolio .content .card .item:hover:before {
+    width: 100%;
+    height: 100%;
+}
+
+#Portfolio .content .card .item h2,
+#Portfolio .content .card .item a {
+    position: absolute;
+}
+
+#Portfolio .content .card .item h2 {
+    font-size: 18px;
+    top: 20px;
+    left: 100%;
+    background-color: var(--main-color);
+    color: #fff;
+    padding: 10px 0px;
+    width: 100%;
+    text-align: center;
+}
+
+#Portfolio .content .card .item:hover h2 {
+    left: 0%;
+    transition-duration: 1s;
+    transition-delay: 1s;
+}
+
+#Portfolio .content .card .item a {
+    bottom: -30%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #fff;
+    color: var(--main-color);
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+#Portfolio .content .card .item:hover a {
+    bottom: 10%;
+    transition-duration: 1s;
+    transition-delay: 1s;
+}
+
+#Blog .container .content {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+#Blog .container .content .col {
+    flex-basis: calc(100% /3);
+}
+
+#Blog .container .content .col .head {
+    height: 200px;
+}
+
+#Blog .container .content .item iframe {
+    width: 100%;
+    height: 100%;
+}
+
+#Blog .container .content .item img {
+    height: 100%;
+    display: block;
+}
+
+#Blog .container .content .col .item {
+    border: 2px solid var(--main-color);
+    border-radius: 10px;
+    overflow: hidden;
+    width: 300px;
+    margin: auto;
+}
+
+#Blog .container .content .col .body {
+    padding: 15px;
+}
+
+#Blog .container .content .col .body>*:not(:last-child) {
+    margin-bottom: 10px;
+}
+
+#Blog .container .content .col .body button {
+    padding: 15px;
+    background-color: transparent;
+    border: 1px solid var(--main-color);
+    border-radius: 9px;
+    color: var(--main-color);
+    transition-duration: .5s;
+}
+
+#Blog .container .content .col .body button:hover {
+    background-color: var(--main-color);
+    color: #fff;
+}
+
+#Blog .container .content .col .body button i {
+    transition-duration: .5s;
+}
+
+#Blog .container .content .col .body button:hover i {
+    margin-left: 2px;
+}
+
+#Contact .container form {
+    display: flex;
+    flex-wrap: wrap;
+    width: 60%;
+    margin: auto;
+}
+
+#Contact .container form .col:nth-of-type(1) {
+    width: 50%;
+}
+
+#Contact .container form .col:nth-of-type(2) {
+    width: 50%;
+}
+
+#Contact .container form .col:nth-of-type(1) .item {
+    margin-right: 10px;
+}
+
+#Contact .container form .col {
+    width: 100%;
+}
+
+#Contact .container form .item ::placeholder {
+    color: #fff;
+}
+
+#Contact .container form .item input,
+#Contact .container form .item textarea {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border: 1px solid var(--main-color);
+    background-color: transparent;
+    color: #fff;
+}
+
+#Contact .container form button {
+    width: 100%;
+    padding: 18px;
+    border: 1px solid var(--main-color);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background-color: transparent;
+    color: var(--main-color);
+    transition-duration: .5s;
+}
+
+#Contact .container form button:hover {
+    color: #fff;
+    background-color: var(--main-color);
+}
